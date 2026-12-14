@@ -1,0 +1,64 @@
+services:
+  # Serveur web : PHP 8.2 + Apache
+  web:
+    build: ./docker/php
+    container_name: escolarite_web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./app:/var/www/html
+      - ./tests:/var/www/tests
+    environment:
+      DB_HOST: db
+      DB_NAME: escolarite
+      DB_USER: escolarite
+      DB_PASS: escolarite
+      APP_URL: http://localhost:8080
+      MAIL_TRANSPORT: mail
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Base de données MySQL (le script database/init.sql est exécuté au premier démarrage)
+  db:
+    image: mysql:8.0
+    container_name: escolarite_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: escolarite
+      MYSQL_USER: escolarite
+      MYSQL_PASSWORD: escolarite
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Interface d'administration de la base : http://localhost:8081
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: escolarite_pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - db
+
+  # Boîte mail de test : tous les emails envoyés par l'application sont visibles sur http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: escolarite_mail
+    ports:
+      - "8025:8025"
+
+volumes:
+  db_data:

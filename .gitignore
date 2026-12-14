@@ -1,0 +1,12 @@
+# Emails enregistrés en local
+app/storage/mails/*
+!app/storage/mails/.gitkeep
+
+# Éditeurs / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Variables locales
+.env
