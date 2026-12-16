@@ -6,17 +6,17 @@ $isAdmin = current_admin() !== null;
 
 if ($isAdmin) {
     $menu = [
-        ['id' => 'dashboard',    'label' => 'Tableau de bord', 'icon' => '📊', 'href' => '/admin/dashboard.php'],
-        ['id' => 'demandes',     'label' => 'Demandes',        'icon' => '📄', 'href' => '/admin/demandes.php',     'badge' => demandes_count_en_attente()],
-        ['id' => 'historique',   'label' => 'Historique',      'icon' => '🕘', 'href' => '/admin/historique.php'],
-        ['id' => 'reclamations', 'label' => 'Réclamations',    'icon' => '💬', 'href' => '/admin/reclamations.php', 'badge' => reclamations_count_ouvertes()],
+        ['id' => 'dashboard',    'label' => 'Tableau de bord', 'icon' => '▥', 'href' => '/admin/dashboard.php'],
+        ['id' => 'demandes',     'label' => 'Demandes',        'icon' => '▤', 'href' => '/admin/demandes.php',     'badge' => demandes_count_en_attente()],
+        ['id' => 'historique',   'label' => 'Historique',      'icon' => '◷', 'href' => '/admin/historique.php'],
+        ['id' => 'reclamations', 'label' => 'Réclamations',    'icon' => '▱', 'href' => '/admin/reclamations.php', 'badge' => reclamations_count_ouvertes()],
     ];
 } else {
     $menu = [
-        ['id' => 'espace',           'label' => 'Mon espace',        'icon' => '🏠', 'href' => '/etudiant/espace.php'],
-        ['id' => 'demande',          'label' => 'Nouvelle demande',  'icon' => '➕', 'href' => '/etudiant/demande.php'],
-        ['id' => 'reclamation',      'label' => 'Réclamation',       'icon' => '✉️', 'href' => '/etudiant/reclamation.php'],
-        ['id' => 'mes-reclamations', 'label' => 'Mes réclamations',  'icon' => '💬', 'href' => '/etudiant/mes_reclamations.php'],
+        ['id' => 'espace',           'label' => 'Mon espace',        'icon' => '⌂', 'href' => '/etudiant/espace.php'],
+        ['id' => 'demande',          'label' => 'Nouvelle demande',  'icon' => '+', 'href' => '/etudiant/demande.php'],
+        ['id' => 'reclamation',      'label' => 'Réclamation',       'icon' => '✉', 'href' => '/etudiant/reclamation.php'],
+        ['id' => 'mes-reclamations', 'label' => 'Mes réclamations',  'icon' => '▱', 'href' => '/etudiant/mes_reclamations.php'],
     ];
 }
 ?>

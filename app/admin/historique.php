@@ -49,7 +49,7 @@ require __DIR__ . '/../includes/header.php';
 
 <section class="card">
     <?php if (!$lignes): ?>
-        <div class="empty"><span class="empty-icon">🔍</span>Aucune demande ne correspond à ces critères.</div>
+        <div class="empty"><span class="empty-icon">⌕</span>Aucune demande ne correspond à ces critères.</div>
     <?php else: ?>
         <div class="table-wrap">
             <table class="table">
@@ -83,7 +83,7 @@ require __DIR__ . '/../includes/header.php';
                             <?php endif; ?>
                         </td>
                         <td class="small"><?= e($l['admin_nom'] ?? '—') ?></td>
-                        <td><a href="/admin/document.php?id=<?= (int) $l['id'] ?>" target="_blank" class="btn btn-ghost btn-sm" title="Voir le document">📄</a></td>
+                        <td><a href="/admin/document.php?id=<?= (int) $l['id'] ?>" target="_blank" class="btn btn-ghost btn-sm" title="Voir le document">▤</a></td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>

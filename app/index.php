@@ -23,7 +23,7 @@ require __DIR__ . '/includes/header.php';
 
     <div class="landing-cards">
         <a class="landing-card" href="/login.php">
-            <span class="landing-icon">🎓</span>
+            <span class="landing-icon">É</span>
             <h2>Espace étudiant</h2>
             <p>Connexion avec votre email, N° Apogée et CIN.</p>
             <span class="btn btn-primary">Accéder</span>

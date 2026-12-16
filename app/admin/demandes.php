@@ -47,7 +47,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="card">
     <?php if (!$demandes): ?>
         <div class="empty">
-            <span class="empty-icon">✅</span>
+            <span class="empty-icon">✓</span>
             Aucune demande <?= $statutFiltre ? '« ' . e(mb_strtolower(statut_label($statutFiltre))) . ' »' : '' ?> pour ce type de document.
         </div>
     <?php else: ?>
@@ -88,7 +88,7 @@ require __DIR__ . '/../includes/header.php';
                         </td>
                         <td>
                             <div class="actions">
-                                <a href="/admin/document.php?id=<?= (int) $d['id'] ?>" class="btn btn-outline btn-sm" target="_blank">📄 Voir le document</a>
+                                <a href="/admin/document.php?id=<?= (int) $d['id'] ?>" class="btn btn-outline btn-sm" target="_blank">▤ Voir le document</a>
 
                                 <?php if ($d['statut'] === 'en_attente'): ?>
                                     <form method="post" action="/admin/demande_traiter.php" class="inline-form">

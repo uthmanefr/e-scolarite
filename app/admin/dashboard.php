@@ -21,23 +21,23 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="grid grid-stats">
     <div class="card stat-card stat-total">
-        <span class="stat-icon">📄</span>
+        <span class="stat-icon">▤</span>
         <div><div class="stat-value"><?= $stats['total'] ?></div><div class="stat-label">Demandes au total</div></div>
     </div>
     <a class="card stat-card stat-pending" href="/admin/demandes.php?statut=en_attente">
-        <span class="stat-icon">⏳</span>
+        <span class="stat-icon">◷</span>
         <div><div class="stat-value"><?= $stats['en_attente'] ?></div><div class="stat-label">En attente</div></div>
     </a>
     <a class="card stat-card stat-ok" href="/admin/historique.php?statut=acceptee">
-        <span class="stat-icon">✅</span>
+        <span class="stat-icon">✓</span>
         <div><div class="stat-value"><?= $stats['acceptee'] ?></div><div class="stat-label">Acceptées</div></div>
     </a>
     <a class="card stat-card stat-ko" href="/admin/historique.php?statut=refusee">
-        <span class="stat-icon">⛔</span>
+        <span class="stat-icon">×</span>
         <div><div class="stat-value"><?= $stats['refusee'] ?></div><div class="stat-label">Refusées</div></div>
     </a>
     <a class="card stat-card stat-claims" href="/admin/reclamations.php">
-        <span class="stat-icon">💬</span>
+        <span class="stat-icon">▱</span>
         <div><div class="stat-value"><?= $reclamations ?></div><div class="stat-label">Réclamations ouvertes</div></div>
     </a>
 </div>

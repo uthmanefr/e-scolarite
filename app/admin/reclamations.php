@@ -25,7 +25,7 @@ require __DIR__ . '/../includes/header.php';
 </nav>
 
 <?php if (!$reclamations): ?>
-    <section class="card empty"><span class="empty-icon">🎉</span>Aucune réclamation dans cette catégorie.</section>
+    <section class="card empty"><span class="empty-icon"></span>Aucune réclamation dans cette catégorie.</section>
 <?php endif; ?>
 
 <?php foreach ($reclamations as $r): ?>

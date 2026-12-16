@@ -11,10 +11,10 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-header">
     <div>
-        <h2 class="mt-0">Bonjour <?= e($etudiant['prenom']) ?> 👋</h2>
+        <h2 class="mt-0">Bonjour <?= e($etudiant['prenom']) ?></h2>
         <p class="muted">Retrouvez vos informations et le suivi de vos demandes de documents.</p>
     </div>
-    <a href="/etudiant/demande.php" class="btn btn-primary">➕ Nouvelle demande</a>
+    <a href="/etudiant/demande.php" class="btn btn-primary">+ Nouvelle demande</a>
 </div>
 
 <div class="grid grid-main">
@@ -42,15 +42,15 @@ require __DIR__ . '/../includes/header.php';
 
     <section class="grid">
         <div class="card stat-card stat-pending">
-            <span class="stat-icon">⏳</span>
+            <span class="stat-icon">◷</span>
             <div><div class="stat-value"><?= $counts['en_attente'] ?></div><div class="stat-label">En attente</div></div>
         </div>
         <div class="card stat-card stat-ok">
-            <span class="stat-icon">✅</span>
+            <span class="stat-icon">✓</span>
             <div><div class="stat-value"><?= $counts['acceptee'] ?></div><div class="stat-label">Acceptées</div></div>
         </div>
         <div class="card stat-card stat-ko">
-            <span class="stat-icon">⛔</span>
+            <span class="stat-icon">×</span>
             <div><div class="stat-value"><?= $counts['refusee'] ?></div><div class="stat-label">Refusées</div></div>
         </div>
     </section>
@@ -59,12 +59,12 @@ require __DIR__ . '/../includes/header.php';
 <section class="card mt-1">
     <div class="card-header">
         <h2>Mes demandes</h2>
-        <a href="/etudiant/reclamation.php" class="btn btn-ghost btn-sm">✉️ Faire une réclamation</a>
+        <a href="/etudiant/reclamation.php" class="btn btn-ghost btn-sm">✉ Faire une réclamation</a>
     </div>
 
     <?php if (!$demandes): ?>
         <div class="empty">
-            <span class="empty-icon">📭</span>
+            <span class="empty-icon">—</span>
             Vous n'avez encore fait aucune demande.<br>
             <a href="/etudiant/demande.php">Demander un document</a>
         </div>

@@ -13,12 +13,12 @@ require __DIR__ . '/../includes/header.php';
         <h2 class="mt-0">Suivi de mes réclamations</h2>
         <p class="muted">Les réponses du service de scolarité apparaissent ici et vous sont envoyées par email.</p>
     </div>
-    <a href="/etudiant/reclamation.php" class="btn btn-primary">✉️ Nouvelle réclamation</a>
+    <a href="/etudiant/reclamation.php" class="btn btn-primary">✉ Nouvelle réclamation</a>
 </div>
 
 <?php if (!$reclamations): ?>
     <section class="card empty">
-        <span class="empty-icon">💬</span>
+        <span class="empty-icon">▱</span>
         Vous n'avez déposé aucune réclamation.
     </section>
 <?php endif; ?>
@@ -43,7 +43,7 @@ require __DIR__ . '/../includes/header.php';
                 <?= nl2br(e($r['reponse'])) ?>
             </div>
         <?php else: ?>
-            <p class="small muted">⏳ En attente de réponse.</p>
+            <p class="small muted">◷ En attente de réponse.</p>
         <?php endif; ?>
     </article>
 <?php endforeach; ?>
