@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
-
+//affichage du profil et suivi des demandes administrative
 $etudiant = require_etudiant();
 $demandes = demandes_by_etudiant((int) $etudiant['id']);
 $counts   = demandes_count_by_etudiant((int) $etudiant['id']);
