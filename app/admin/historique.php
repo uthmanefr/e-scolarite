@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/bootstrap.php';
-
+//consultation et filtrage des demandes acceptees et refusees
 require_admin();
 
 $filtres = historique_filtres($_GET);
