@@ -47,7 +47,7 @@ require __DIR__ . '/includes/header.php';
         <?= csrf_field() ?>
         <div class="form-group">
             <label for="email">Adresse email</label>
-            <input type="email" id="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>" placeholder="prenom.nom@etu.ecc.ma">
+            <input type="email" id="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>" placeholder="prenom.nom@etu.escolarite.ma">
         </div>
         <div class="form-group">
             <label for="apogee">N° Apogée</label>

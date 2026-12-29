@@ -53,7 +53,7 @@ function document_entete(SimplePdf $pdf, array $demande, string $titre): void
     $pdf->setTextColor(PDF_INK);
     $pdf->text(PDF_MARGIN, 55, APP_ETABLISSEMENT, 15, true);
     $pdf->text(PDF_MARGIN, 73, 'Direction des études - Service de scolarité', 10);
-    $pdf->text($right, 55, 'Casablanca, le ' . date('d/m/Y'), 10, false, 'R');
+    $pdf->text($right, 55, 'Tétouan, le ' . date('d/m/Y'), 10, false, 'R');
     $pdf->text($right, 73, 'Réf. : ' . $demande['reference'], 10, false, 'R');
     $pdf->line(PDF_MARGIN, 90, $right, 90);
 
@@ -76,7 +76,7 @@ function document_attestation_scolarite(SimplePdf $pdf, array $d): void
     $annee = $d['details']['annee_universitaire'] ?? $d['annee_etudiant'];
 
     $y = $pdf->paragraph(PDF_MARGIN, 210, $width,
-        'Le Directeur des études de ' . APP_ETABLISSEMENT . ' atteste que l\'étudiant(e) :', 12);
+        'Le Directeur des études de l’' . APP_ETABLISSEMENT . ' atteste que l\'étudiant(e) :', 12);
     $y = $pdf->paragraph(PDF_MARGIN + 20, $y + 10, $width - 20, document_identite($d) . ',', 12, 1.6, true);
     $y = $pdf->paragraph(PDF_MARGIN, $y + 10, $width,
         'est régulièrement inscrit(e) en ' . $d['niveau'] . ' - ' . $d['filiere'] . ' au titre de l\'année universitaire ' . $annee . '.', 12, 1.6);
@@ -98,7 +98,7 @@ function document_attestation_reussite(SimplePdf $pdf, array $d): void
     $width = SimplePdf::WIDTH - 2 * PDF_MARGIN;
 
     $y = $pdf->paragraph(PDF_MARGIN, 210, $width,
-        'Le Directeur des études de ' . APP_ETABLISSEMENT . ' atteste que l\'étudiant(e) :', 12);
+        'Le Directeur des études de l’' . APP_ETABLISSEMENT . ' atteste que l\'étudiant(e) :', 12);
     $y = $pdf->paragraph(PDF_MARGIN + 20, $y + 10, $width - 20, document_identite($d) . ',', 12, 1.6, true);
     $y = $pdf->paragraph(PDF_MARGIN, $y + 10, $width, sprintf(
         'a validé avec succès le niveau « %s » de la filière %s au titre de l\'année universitaire %s.',
@@ -165,7 +165,7 @@ function document_convention(SimplePdf $pdf, array $d): void
     $det = $d['details'];
 
     $y = $pdf->paragraph(PDF_MARGIN, 180, $width, 'Entre les soussignés :', 11, 1.5, true);
-    $y = $pdf->paragraph(PDF_MARGIN + 15, $y + 2, $width - 15, APP_ETABLISSEMENT . ', représentée par son Directeur des études, ci-après « l\'établissement » ;', 11);
+    $y = $pdf->paragraph(PDF_MARGIN + 15, $y + 2, $width - 15, 'L’' . APP_ETABLISSEMENT . ', représentée par son Directeur des études, ci-après « l\'établissement » ;', 11);
     $y = $pdf->paragraph(PDF_MARGIN + 15, $y + 2, $width - 15, sprintf(
         '%s (%s), représentée par %s (%s), ci-après « l\'entreprise » ;',
         $det['entreprise'] ?? '', $det['ville_entreprise'] ?? '', $det['encadrant_entreprise'] ?? '', $det['email_encadrant'] ?? ''

@@ -49,12 +49,56 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Demande de confirmation avant une action importante
-    document.querySelectorAll('[data-confirm]').forEach(el => {
-        el.addEventListener('click', event => {
-            if (!window.confirm(el.dataset.confirm)) event.preventDefault();
+    const approval = document.getElementById('approval-page');
+    if (approval) {
+        const list = document.getElementById('request-list');
+        const form = approval.querySelector('form');
+        const submit = form.querySelector('button[type="submit"]');
+        const cancel = form.querySelector('button[type="button"]');
+        let trigger;
+        let previousY;
+
+        list.querySelectorAll('[data-approve]').forEach(button => {
+            button.addEventListener('click', () => {
+                trigger = button;
+                previousY = window.scrollY;
+                form.elements.namedItem('id').value = button.dataset.approve;
+                approval.querySelector('.approval-ref').textContent = button.dataset.reference;
+                document.getElementById('approval-student').textContent = button.dataset.student;
+                document.getElementById('approval-email').textContent = button.dataset.email;
+                list.hidden = true;
+                approval.hidden = false;
+                window.scrollTo(0, 0);
+                document.getElementById('approve-title').focus();
+            });
         });
-    });
+
+        function returnToList() {
+            if (approval.hidden) return;
+            approval.hidden = true;
+            list.hidden = false;
+            form.reset();
+            trigger?.focus({ preventScroll: true });
+            window.scrollTo(0, previousY);
+        }
+        cancel.addEventListener('click', returnToList);
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !submit.disabled) returnToList();
+        });
+        form.addEventListener('submit', event => {
+            if (approval.hidden || submit.disabled || !form.elements.namedItem('id').value) {
+                event.preventDefault();
+                return;
+            }
+            cancel.disabled = submit.disabled = true;
+            submit.textContent = 'Envoi en cours…';
+        });
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) returnToList();
+            cancel.disabled = submit.disabled = false;
+            submit.textContent = 'Valider et envoyer';
+        });
+    }
 });
 
 function messageFor(field) {

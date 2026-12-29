@@ -11,7 +11,7 @@ function env(string $key, string $default = ''): string
 }
 
 define('APP_NAME', 'E-Scolarité');
-define('APP_ETABLISSEMENT', env('APP_ETABLISSEMENT', 'École Centrale Casablanca'));
+define('APP_ETABLISSEMENT', env('APP_ETABLISSEMENT', 'ENSA Tétouan'));
 define('APP_URL', rtrim(env('APP_URL', 'http://localhost:8080'), '/'));
 
 define('DB_HOST', env('DB_HOST', 'db'));

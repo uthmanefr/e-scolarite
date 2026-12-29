@@ -20,6 +20,7 @@ $pageTitle  = 'Demandes';
 $activePage = 'demandes';
 require __DIR__ . '/../includes/header.php';
 ?>
+<div id="request-list">
 <div class="page-header">
     <div>
         <h2 class="mt-0">Demandes par type de document</h2>
@@ -91,13 +92,10 @@ require __DIR__ . '/../includes/header.php';
                                 <a href="/admin/document.php?id=<?= (int) $d['id'] ?>" class="btn btn-outline btn-sm" target="_blank">▤ Voir le document</a>
 
                                 <?php if ($d['statut'] === 'en_attente'): ?>
-                                    <form method="post" action="/admin/demande_traiter.php" class="inline-form">
-                                        <?= csrf_field() ?>
-                                        <input type="hidden" name="id" value="<?= (int) $d['id'] ?>">
-                                        <input type="hidden" name="action" value="valider">
-                                        <button type="submit" class="btn btn-success btn-sm"
-                                                data-confirm="Valider cette demande et envoyer le document à <?= e($d['email']) ?> ?">✔ Valider</button>
-                                    </form>
+                                    <button type="button" class="btn btn-success btn-sm" aria-controls="approval-page"
+                                            data-approve="<?= (int) $d['id'] ?>" data-email="<?= e($d['email']) ?>"
+                                            data-student="<?= e($d['prenom'] . ' ' . $d['nom']) ?>"
+                                            data-reference="<?= e($d['reference']) ?>">✔ Valider</button>
 
                                     <details class="refuse-box">
                                         <summary class="btn btn-danger btn-sm">✖ Refuser</summary>
@@ -118,5 +116,25 @@ require __DIR__ . '/../includes/header.php';
             </table>
         </div>
     <?php endif; ?>
+</section>
+
+</div>
+
+<section id="approval-page" class="card" aria-labelledby="approve-title" hidden>
+    <div class="approval-ref"></div>
+    <h2 id="approve-title" tabindex="-1">Confirmer la validation</h2>
+    <p>En validant cette demande, vous enverrez le document PDF à l’adresse indiquée ci-dessous.</p>
+    <dl class="approval-summary">
+        <dt>Document</dt><dd><?= e(TYPES_DOCUMENTS[$type]) ?></dd>
+        <dt>Étudiant</dt><dd id="approval-student"></dd>
+        <dt>Email</dt><dd id="approval-email"></dd>
+    </dl>
+    <form method="post" action="/admin/demande_traiter.php" class="approval-actions">
+        <?= csrf_field() ?>
+        <input type="hidden" name="action" value="valider">
+        <input type="hidden" name="id">
+        <button type="button" class="btn btn-outline">Annuler</button>
+        <button type="submit" class="btn btn-primary">Valider et envoyer</button>
+    </form>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
